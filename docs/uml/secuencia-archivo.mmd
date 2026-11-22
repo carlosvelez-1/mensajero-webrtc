@@ -1,0 +1,23 @@
+sequenceDiagram
+    autonumber
+    participant E as Emisor (navegador de Ana)
+    participant C as RTCDataChannel (confiable, ordenado)
+    participant R as Receptor (navegador de Bob)
+    E->>E: Calcula SHA-256 del archivo (crypto.subtle.digest)
+    E->>C: send meta {nombre, tamaño, fragmentos, sha256}
+    C->>R: meta
+    R->>R: Prepara el arreglo de fragmentos
+    loop mientras queden fragmentos
+        alt bufferedAmount mayor que el umbral
+            E->>E: Espera el evento bufferedamountlow
+        end
+        E->>C: send fragmento n (16 KiB)
+        C->>R: fragmento n
+        R->>R: Acumula fragmento y actualiza el progreso
+    end
+    E->>C: send fin
+    C->>R: fin
+    R->>R: Une los fragmentos, calcula SHA-256 y compara
+    R->>C: send resultado {ok o error}
+    C->>E: resultado
+    Note over E,R: Si el hash no coincide, el receptor descarta el archivo y avisa

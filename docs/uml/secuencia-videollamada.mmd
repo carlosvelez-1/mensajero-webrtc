@@ -1,0 +1,27 @@
+sequenceDiagram
+    autonumber
+    participant A as Navegador de Ana
+    participant N1 as Nodo1 (señalización)
+    participant N2 as Nodo2 (señalización)
+    participant B as Navegador de Bob
+    A->>N1: register (ana)
+    B->>N2: register (bob)
+    N1-->>N2: presence (usuarios de nodo1)
+    Note over A: getUserMedia, crea RTCPeerConnection y añade pistas
+    A->>A: createOffer y setLocalDescription
+    A->>N1: signal offer (to bob, SDP)
+    N1->>N2: relay (offer)
+    N2->>B: signal offer (from ana)
+    B->>B: setRemoteDescription, getUserMedia, createAnswer, setLocalDescription
+    B->>N2: signal answer (to ana, SDP)
+    N2->>N1: relay (answer)
+    N1->>A: signal answer (from bob)
+    A->>A: setRemoteDescription
+    loop candidatos ICE (en ambos sentidos)
+        A->>N1: signal candidate
+        N1->>N2: relay
+        N2->>B: signal candidate
+        B->>B: addIceCandidate
+    end
+    A-->>B: Pruebas de conectividad ICE y handshake DTLS (directo, UDP)
+    Note over A,B: Estado connected: audio y video por SRTP, chat y archivos por DataChannel

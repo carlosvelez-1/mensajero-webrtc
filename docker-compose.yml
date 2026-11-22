@@ -1,0 +1,36 @@
+# Dos nodos del Mensajero WebRTC en una red propia.
+# Los nodos se encuentran por NOMBRE de servicio (nodo1, nodo2), nunca por IP.
+services:
+  nodo1:
+    build: .
+    image: mensajero-webrtc:avance
+    container_name: nodo1
+    hostname: nodo1
+    environment:
+      NODE_NAME: nodo1
+      PORT: "8080"
+      PEER_URL: ws://nodo2:8080/peer   # nombre del otro servicio
+    ports:
+      - "3001:8080"                    # puerto del anfitrión : puerto del contenedor
+    networks:
+      - red-mensajero
+    restart: unless-stopped
+
+  nodo2:
+    build: .
+    image: mensajero-webrtc:avance
+    container_name: nodo2
+    hostname: nodo2
+    environment:
+      NODE_NAME: nodo2
+      PORT: "8080"
+      PEER_URL: ws://nodo1:8080/peer
+    ports:
+      - "3002:8080"
+    networks:
+      - red-mensajero
+    restart: unless-stopped
+
+networks:
+  red-mensajero:
+    driver: bridge

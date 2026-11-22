@@ -1,0 +1,30 @@
+digraph despliegue {
+  rankdir=TB; compound=true; nodesep=0.5; ranksep=0.8; pad=0.2;
+  graph [fontname="DejaVu Sans", fontsize=11];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box3d, style="filled", fillcolor="white", margin="0.18,0.1"];
+  edge  [fontname="DejaVu Sans", fontsize=9];
+
+  subgraph cluster_host {
+    label="«device» Equipo anfitrión (Windows, Docker Desktop con WSL 2)"; style="rounded,filled"; fillcolor="#F4F4F4"; color="#777777";
+
+    navA [label="«execution environment»\nNavegador A (Chrome)\nhttp://localhost:3001", fillcolor="#EAF2FB"];
+    navB [label="«execution environment»\nNavegador B (otra pestaña o equipo)\nhttp://localhost:3002", fillcolor="#EAF2FB"];
+
+    subgraph cluster_docker {
+      label="«execution environment» Docker Engine"; style="rounded,filled"; fillcolor="#FFFFFF"; color="#4a78b0";
+      subgraph cluster_red {
+        label="Red «red-mensajero» (bridge definida por el usuario, DNS interno de Docker)"; style="rounded,filled"; fillcolor="#FFF8E5"; color="#c9a227";
+        n1 [label="«container» nodo1\nNode.js 22 + ws\nescucha 8080", fillcolor="#EAF7EA"];
+        n2 [label="«container» nodo2\nNode.js 22 + ws\nescucha 8080", fillcolor="#EAF7EA"];
+      }
+    }
+  }
+
+  stun [label="«node» Servidor STUN (opcional)\nsolo si los equipos están\nen redes distintas", fillcolor="#FFFFFF", style="dashed,filled"];
+
+  navA -> n1 [label="HTTP + WebSocket\nTCP 3001 → 8080", lhead=cluster_docker];
+  navB -> n2 [label="HTTP + WebSocket\nTCP 3002 → 8080", lhead=cluster_docker];
+  n1 -> n2 [label="WebSocket ws://nodo2:8080/peer\nTCP 8080 (resolución por nombre)", dir=both];
+  navA -> navB [label="WebRTC: SRTP y SCTP sobre DTLS\nUDP, puertos dinámicos (medios, chat, archivos)", dir=both, style=bold, color="#b05a2a", fontcolor="#b05a2a", constraint=false];
+  navA -> stun [label="UDP 3478", style=dashed, constraint=false];
+}

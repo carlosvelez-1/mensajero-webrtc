@@ -1,0 +1,16 @@
+{
+  "name": "mensajero-webrtc-servidor",
+  "version": "0.1.0",
+  "description": "Servidor de señalización del Mensajero WebRTC (primer avance, sin interfaz)",
+  "main": "server.js",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "prueba": "node prueba.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

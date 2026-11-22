@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> new
+    new --> connecting: setRemoteDescription e ICE inicia
+    connecting --> connected: par ICE y DTLS establecidos
+    connecting --> failed: ningún par de candidatos funciona
+    connected --> disconnected: se pierde la conectividad
+    disconnected --> connected: se recupera
+    disconnected --> failed: no se recupera
+    connected --> closed: close()
+    failed --> closed: close()

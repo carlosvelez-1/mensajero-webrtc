@@ -1,0 +1,39 @@
+digraph componentes {
+  rankdir=TB; compound=true; nodesep=0.4; ranksep=0.7; pad=0.2;
+  graph [fontname="DejaVu Sans", fontsize=11];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="white", margin="0.14,0.08"];
+  edge  [fontname="DejaVu Sans", fontsize=9];
+
+  subgraph cluster_cliente {
+    label="«component» Interfaz web (navegador)"; style="rounded,filled"; fillcolor="#EAF2FB"; color="#4a78b0";
+    ui    [label="«component»\nInterfaz HTML/CSS/JS"];
+    sigc  [label="«component»\nCliente de señalización\n(WebSocket)"];
+    med   [label="«component»\nCaptura de medios\n(getUserMedia)"];
+    par   [label="«component»\nConexión entre pares\n(RTCPeerConnection)"];
+    chat  [label="«component»\nChat\n(DataChannel «chat»)"];
+    arch  [label="«component»\nTransferencia de archivos\n(DataChannel «archivos»)"];
+  }
+
+  subgraph cluster_servidor {
+    label="«component» Servidor de señalización (Node.js, uno por nodo)"; style="rounded,filled"; fillcolor="#EAF7EA"; color="#4a9a5a";
+    reg   [label="«component»\nRegistro de usuarios"];
+    rut   [label="«component»\nEnrutador de mensajes"];
+    enl   [label="«component»\nEnlace entre nodos"];
+    salud [label="«component»\nSalud /health"];
+  }
+
+  otro [label="«component»\nServidor del OTRO nodo", fillcolor="#EAF7EA"];
+  par2 [label="«component»\nConexión entre pares\ndel otro navegador", fillcolor="#EAF2FB"];
+
+  ui -> med; ui -> chat; ui -> arch; ui -> sigc [label="usa"];
+  med -> par [label="MediaStream"];
+  chat -> par [label="RTCDataChannel"];
+  arch -> par [label="RTCDataChannel"];
+  par -> sigc [label="oferta / respuesta /\ncandidatos ICE", dir=both];
+
+  sigc -> rut [label="«interface» WS /ws\nJSON: register, chat, signal", dir=both, lhead=cluster_servidor];
+  reg -> rut [style=dashed, label="usa"];
+  rut -> enl [style=dashed, label="usa"];
+  enl -> otro [label="«interface» WS /peer\nrelay, presence", dir=both];
+  par -> par2 [label="«interface» WebRTC\nSRTP / SCTP sobre DTLS (UDP)", dir=both, style=bold, constraint=false, color="#b05a2a", fontcolor="#b05a2a"];
+}
