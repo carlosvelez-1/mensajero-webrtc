@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mensajero WebRTC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Mensajero WebRTC</h1>
+    <div id="estado" class="badge off" role="status">Desconectado</div>
+  </header>
+
+  <div id="alerta" class="aviso error" role="alert" hidden></div>
+
+  <div id="aviso-seguro" class="aviso" hidden>
+    Esta página no está en un contexto seguro: la cámara, el micrófono y el cálculo SHA-256 no funcionarán.
+    Ábrela desde <b>http://localhost</b> o con HTTPS.
+  </div>
+
+  <!-- Paso 1: registrarse -->
+  <section id="login" class="card">
+    <h2>Entrar</h2>
+    <form id="form-login">
+      <label for="user">Nombre de usuario (letras, números, _ o -)</label>
+      <div class="fila">
+        <input id="user" maxlength="32" autocomplete="off" placeholder="ana" required>
+        <button id="btn-conectar" type="submit">Conectar</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Paso 2: llamada, chat y archivos -->
+  <main id="app" hidden>
+    <section class="card" id="zona-video">
+      <h2>Videollamada</h2>
+      <div class="fila">
+        <label for="target" class="sr-only">Destinatario</label>
+        <select id="target"></select>
+        <button id="btn-actualizar" type="button" title="Actualizar la lista de usuarios">Actualizar</button>
+        <button id="btn-llamar" type="button" class="ok">Llamar</button>
+        <button id="btn-colgar" type="button" class="peligro" disabled>Colgar</button>
+      </div>
+      <div class="videos">
+        <video id="remoto" autoplay playsinline aria-label="Video remoto"></video>
+        <video id="local" autoplay playsinline muted aria-label="Mi video"></video>
+      </div>
+      <div class="fila">
+        <button id="btn-mic" type="button" disabled>Silenciar</button>
+        <button id="btn-cam" type="button" disabled>Apagar cámara</button>
+        <span id="estado-llamada" class="texto-estado" role="status">Sin llamada</span>
+      </div>
+    </section>
+
+    <section class="card" id="zona-chat">
+      <h2>Chat y archivos</h2>
+      <div class="fila">Otro extremo: <span id="presencia" class="badge off" role="status">Sin destinatario</span></div>
+      <div id="mensajes" aria-live="polite"></div>
+      <form id="form-chat" class="fila">
+        <label for="texto" class="sr-only">Mensaje</label>
+        <input id="texto" autocomplete="off" placeholder="Escribe un mensaje…">
+        <button type="submit">Enviar</button>
+      </form>
+      <div class="fila">
+        <label for="archivo" class="sr-only">Archivo</label>
+        <input id="archivo" type="file">
+        <button id="btn-archivo" type="button" disabled>Enviar archivo</button>
+      </div>
+      <p class="nota">El chat usa el canal P2P cuando hay llamada; si no, pasa por los nodos. Los archivos solo se envían con una llamada activa.</p>
+      <ul id="transferencias"></ul>
+    </section>
+  </main>
+
+  <section class="card" id="zona-log">
+    <h2>Registro de eventos</h2>
+    <ul id="log" aria-live="off"></ul>
+  </section>
+
+  <!-- Llamada entrante -->
+  <div id="entrante" class="modal" role="alertdialog" aria-labelledby="entrante-texto" hidden>
+    <div class="modal-caja">
+      <p id="entrante-texto"></p>
+      <div class="fila">
+        <button id="btn-aceptar" type="button" class="ok">Aceptar</button>
+        <button id="btn-rechazar" type="button" class="peligro">Rechazar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

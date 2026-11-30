@@ -1,0 +1,51 @@
+:root {
+  --fondo: #f4f6f9; --tarjeta: #ffffff; --texto: #1d2733; --borde: #d3dae3;
+  --azul: #1f4e79; --verde: #2e7d4f; --rojo: #b3382c; --gris: #6b7684;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --fondo: #14181d; --tarjeta: #1d232b; --texto: #e6ebf1; --borde: #333d49; --azul: #7fb2e5; --verde: #5bbf84; --rojo: #e0766b; --gris: #9aa6b4; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; background: var(--fondo); color: var(--texto); padding: 0 1rem 2rem; }
+header { display: flex; align-items: center; justify-content: space-between; max-width: 1100px; margin: 0 auto; padding: 1rem 0; }
+h1 { margin: 0; font-size: 1.4rem; color: var(--azul); }
+h2 { margin: 0 0 .6rem; font-size: 1.05rem; }
+main { display: grid; grid-template-columns: 3fr 2fr; gap: 1rem; max-width: 1100px; margin: 0 auto 1rem; }
+main[hidden] { display: none; }
+@media (max-width: 820px) { main { grid-template-columns: 1fr; } }
+.card { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 10px; padding: 1rem; max-width: 1100px; margin: 0 auto 1rem; }
+main .card { margin: 0; max-width: none; }
+.fila { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin: .5rem 0; }
+input[type=text], input:not([type]), select { flex: 1; min-width: 8rem; padding: .5rem; border: 1px solid var(--borde); border-radius: 6px; background: var(--fondo); color: var(--texto); font: inherit; }
+input[type=file] { flex: 1; min-width: 8rem; color: var(--texto); }
+button { padding: .5rem .9rem; border: 1px solid var(--borde); border-radius: 6px; background: var(--fondo); color: var(--texto); font: inherit; cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--azul); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.ok { background: var(--verde); border-color: var(--verde); color: #fff; }
+button.peligro { background: var(--rojo); border-color: var(--rojo); color: #fff; }
+.badge { padding: .25rem .7rem; border-radius: 999px; font-size: .85rem; color: #fff; }
+.badge.on { background: var(--verde); } .badge.off { background: var(--gris); }
+.videos { position: relative; background: #111; border-radius: 8px; aspect-ratio: 4 / 3; overflow: hidden; margin: .5rem 0; }
+#remoto { width: 100%; height: 100%; object-fit: cover; background: #111; }
+#local { position: absolute; right: 8px; bottom: 8px; width: 28%; border: 2px solid #fff; border-radius: 6px; background: #333; }
+.texto-estado { color: var(--gris); font-size: .9rem; }
+#mensajes { height: 220px; overflow-y: auto; border: 1px solid var(--borde); border-radius: 6px; padding: .5rem; background: var(--fondo); }
+.msg { margin: 0 0 .35rem; word-wrap: break-word; }
+.msg .quien { font-weight: 600; } .msg .via { color: var(--gris); font-size: .75rem; }
+.msg.mio .quien { color: var(--azul); }
+.nota { color: var(--gris); font-size: .8rem; margin: .3rem 0; }
+#transferencias, #log { list-style: none; padding: 0; margin: 0; }
+#transferencias li { border: 1px solid var(--borde); border-radius: 6px; padding: .4rem .6rem; margin-top: .4rem; font-size: .88rem; }
+progress { width: 100%; height: .7rem; }
+#log { max-height: 160px; overflow-y: auto; font-size: .82rem; font-family: ui-monospace, Consolas, monospace; }
+#log li.error { color: var(--rojo); }
+.aviso { max-width: 1100px; margin: 0 auto 1rem; padding: .6rem .9rem; background: #fff3cd; color: #5c4600; border: 1px solid #e6c866; border-radius: 8px; }
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; z-index: 10; }
+.modal[hidden] { display: none; }
+.modal-caja { background: var(--tarjeta); padding: 1.4rem; border-radius: 10px; min-width: 260px; text-align: center; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.aviso.error { background: #fde7e4; color: #7a1f16; border-color: #e5a39b; }
+@media (prefers-color-scheme: dark) { .aviso.error { background: #4a1d19; color: #ffd6d1; border-color: #8a3a33; } .aviso { background: #4a3b10; color: #ffe9a8; border-color: #8a7020; } }
+.previa { display: block; max-width: 100%; max-height: 220px; margin-top: .4rem; border-radius: 6px; }
+audio.previa { width: 100%; }
