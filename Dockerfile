@@ -11,6 +11,9 @@ RUN npm install --omit=dev
 # Luego el código del servidor
 COPY server/ ./
 
+# Interfaz web: la sirve el propio nodo en la ruta /
+COPY client/ ./public/
+
 # Valores por defecto (docker-compose.yml los sobrescribe por nodo)
 ENV PORT=8080
 

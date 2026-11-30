@@ -11,6 +11,8 @@
  * por donde reenvía los mensajes dirigidos a usuarios conectados al otro nodo.
  */
 const http = require('http');
+const fs = require('fs');
+const path = require('path');
 const crypto = require('crypto');
 const { WebSocketServer, WebSocket } = require('ws');
 
@@ -21,6 +23,11 @@ const MAX_PAYLOAD = 1024 * 1024;             // 1 MiB por mensaje de señalizaci
 const RELAY_TIMEOUT_MS = 5000;
 const RECONNECT_MS = 2000;
 const USER_RE = /^[A-Za-z0-9_-]{1,32}$/;
+const PUBLIC_DIR = path.resolve(process.env.PUBLIC_DIR || path.join(__dirname, 'public')); // interfaz web
+const MIME = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
+  '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon',
+};
 
 const log = (...args) => console.log(`[${new Date().toISOString()}] [${NODE_NAME}]`, ...args);
 
@@ -43,7 +50,22 @@ const parse = (data) => {
 const announcePresence = () =>
   send(peerOut, { type: 'presence', node: NODE_NAME, users: [...clients.keys()] });
 
-/* ---------- HTTP + enrutamiento del upgrade a WebSocket ---------- */
+/* ---------- HTTP (interfaz web y /health) + enrutamiento del upgrade a WebSocket ---------- */
+function serveStatic(req, res) {
+  let pathname;
+  try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); } catch {
+    res.writeHead(400); res.end(); return;
+  }
+  if (pathname === '/') pathname = '/index.html';
+  const file = path.normalize(path.join(PUBLIC_DIR, pathname));
+  if (!file.startsWith(PUBLIC_DIR + path.sep)) { res.writeHead(403); res.end('Prohibido'); return; }
+  fs.readFile(file, (err, data) => {
+    if (err) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('No encontrado'); return; }
+    res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
+    res.end(req.method === 'HEAD' ? undefined : data);
+  });
+}
+
 const server = http.createServer((req, res) => {
   if (req.url === '/health') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -55,8 +77,8 @@ const server = http.createServer((req, res) => {
     }));
     return;
   }
-  res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-  res.end('No encontrado');
+  if (req.method === 'GET' || req.method === 'HEAD') return serveStatic(req, res);
+  res.writeHead(405); res.end();
 });
 
 const wssClients = new WebSocketServer({ noServer: true, maxPayload: MAX_PAYLOAD });
