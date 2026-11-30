@@ -20,11 +20,13 @@ digraph componentes {
     rut   [label="«component»\nEnrutador de mensajes"];
     enl   [label="«component»\nEnlace entre nodos"];
     salud [label="«component»\nSalud /health"];
+    est   [label="«component»\nServidor de la interfaz\n(archivos estáticos en /)"];
   }
 
   otro [label="«component»\nServidor del OTRO nodo", fillcolor="#EAF7EA"];
   par2 [label="«component»\nConexión entre pares\ndel otro navegador", fillcolor="#EAF2FB"];
 
+  est -> ui [style=dashed, label="entrega la página\n(HTTP)", constraint=false];
   ui -> med; ui -> chat; ui -> arch; ui -> sigc [label="usa"];
   med -> par [label="MediaStream"];
   chat -> par [label="RTCDataChannel"];
