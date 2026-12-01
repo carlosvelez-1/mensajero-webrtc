@@ -10,7 +10,7 @@ con barra de progreso) desde una interfaz web sencilla.
 - Carlos Abiecer Velez Cardona
 
 ## Video de demostración
-- ENLACE AL VIDEO (máximo 5 minutos)
+- https://youtu.be/AhKMS0qSpOY
 
 ## Requisitos
 - Docker Desktop (o Docker Engine) con Docker Compose v2: `docker compose version`
@@ -37,7 +37,7 @@ Para detener: `docker compose down`.
 ## Cómo usar la interfaz
 1. Abre **http://localhost:3001** en una ventana del navegador (nodo1) y **http://localhost:3002** en otra (nodo2).
    Se debe usar `localhost`: la cámara y el micrófono solo funcionan en contextos seguros.
-2. En cada una escribe un nombre distinto (por ejemplo `ana` y `bob`) y pulsa **Conectar**.
+2. En cada una escribe un nombre distinto y pulsa **Conectar**.
    La insignia superior muestra tu usuario y el nodo al que quedaste conectado.
 3. Elige al otro usuario en la lista (pulsa **Actualizar** si no aparece). El indicador **Otro extremo** dice si está en línea.
 4. **Chat:** escribe y pulsa Enviar. Antes de la llamada el mensaje viaja por los nodos (se ve «servidor»); durante la llamada, por el canal P2P (se ve «P2P»).
