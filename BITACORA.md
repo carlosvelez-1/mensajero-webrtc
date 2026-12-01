@@ -71,9 +71,8 @@
 
 \- \*\*Tiempo dedicado:\*\* 6 h
 
-\- \*\*Qué se hizo:\*\* Elaboré el documento final (manual técnico, manual de usuario y explicación) con mis capturas, grabé el video de demostración y subí todo al repositorio. Hice la prueba de clonado limpio.
-
-\- \*\*Problemas y soluciones:\*\* Mi rama local y la de GitHub se habían separado porque subí archivos desde el navegador (el commit "Implementa primer avance de la fase 2" contiene informe y código juntos) y desde la terminal. Lo resolví respaldando mi carpeta, alineando con `git reset --hard origin/main`, restaurando mis archivos y haciendo commits nuevos; no reescribí el historial remoto.
+\- \*\*Qué se hizo:\*\* Elaboré el documento final (manual técnico, manual de usuario y explicación) con mis capturas, grabé el video de demostración y subí todo al repositorio. 
+- \*\*Problemas y soluciones:\*\* Mi rama local y la de GitHub se habían separado porque subí archivos desde el navegador (el commit "Implementa primer avance de la fase 2" contiene informe y código juntos) y desde la terminal. Lo resolví respaldando mi carpeta, alineando con `git reset --hard origin/main`, restaurando mis archivos y haciendo commits nuevos; no reescribí el historial remoto.
 
 \- \*\*Uso de IA:\*\* Claude, para generar la plantilla del documento final y ayudarme con el problema que tuve con GitHub.
 
